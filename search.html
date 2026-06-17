@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Products — TechnoShop</title>
+    <meta
+      name="description"
+      content="Search across TechnoShop's full catalogue of home appliances."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="search">
+    <!-- NAVBAR -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container nav-inner">
+        <a href="index.html" class="nav-brand">Techno<span>Shop</span></a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="search.html" class="active">Search</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <form class="nav-search" id="globalSearchForm" role="search">
+          <button type="submit" aria-label="Search">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <input
+            type="search"
+            placeholder="Search appliances..."
+            aria-label="Search"
+          />
+        </form>
+        <div class="nav-actions">
+          <button
+            class="btn-theme"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+          >
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SEARCH HERO -->
+    <div class="search-hero">
+      <div class="container">
+        <h1>Find Your Perfect Appliance</h1>
+        <p>Search across 34+ products by name, category, or feature</p>
+        <div class="search-box-large">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="e.g. Samsung, refrigerator, inverter..."
+            aria-label="Search products"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </div>
+    <main
+      class="section page-content"
+      style="padding-top: 40px"
+      aria-label="Search results"
+    >
+      <div class="container">
+        <!-- Popular searches -->
+        <div id="popularSearches" style="margin-bottom: 28px">
+          <p
+            style="
+              font-size: 0.88rem;
+              color: var(--text-muted);
+              margin-bottom: 10px;
+              font-weight: 600;
+            "
+          ></p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <span class="search-tag" onclick="setSearch('Samsung')"
+              >Samsung</span
+            >
+            <span class="search-tag" onclick="setSearch('refrigerator')"
+              >Refrigerators</span
+            >
+            <span class="search-tag" onclick="setSearch('inverter')"
+              >Inverter</span
+            >
+            <span class="search-tag" onclick="setSearch('Dyson')">Dyson</span>
+            <span class="search-tag" onclick="setSearch('Bosch')">Bosch</span>
+            <span class="search-tag" onclick="setSearch('washing')"
+              >Washing Machines</span
+            >
+            <span class="search-tag" onclick="setSearch('robot')"
+              >Robot Vacuum</span
+            >
+            <span class="search-tag" onclick="setSearch('Wi-Fi')"
+              >Smart/Wi-Fi</span
+            >
+          </div>
+        </div>
+
+        <p class="search-info" id="searchInfo" aria-live="polite"></p>
+
+        <div
+          class="products-grid"
+          id="searchResults"
+          role="region"
+          aria-label="Search results grid"
+          aria-live="polite"
+        >
+          <div class="search-placeholder">
+            <span>🔍</span>
+            <p>Start typing to search across our full catalogue…</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="logo" href="index.html">Techno<span>Shop</span></a>
+            <p>
+              Your trusted destination for premium home appliances. Top brands,
+              expert advice, and exceptional service since 2010.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link" aria-label="Facebook">f</a>
+              <a href="#" class="social-link" aria-label="Instagram">📷</a>
+              <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+              <a href="#" class="social-link" aria-label="YouTube">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">All Products</a></li>
+              <li><a href="categories.html">Categories</a></li>
+              <li><a href="cart.html">My Cart</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+              <li>
+                <a href="products.html?cat=washing-machines"
+                  >Washing Machines</a
+                >
+              </li>
+              <li>
+                <a href="products.html?cat=refrigerators">Refrigerators</a>
+              </li>
+              <li>
+                <a href="products.html?cat=air-conditioners"
+                  >Air Conditioners</a
+                >
+              </li>
+              <li><a href="products.html?cat=microwaves">Microwaves</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Track Order</a></li>
+              <li><a href="#">Returns Policy</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 TechnoShop. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+      function setSearch(term) {
+        const input = document.getElementById("searchInput");
+        input.value = term;
+        input.dispatchEvent(new Event("input"));
+        input.focus();
+        document.getElementById("popularSearches").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
